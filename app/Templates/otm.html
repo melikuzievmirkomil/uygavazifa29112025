@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ current_otm.title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .sidebar-title {
+            background-color: #0d6efd;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .otm-item {
+            background: #f0f8ff;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+    <a class="navbar-brand" href="{% url 'home' %}">Navbar</a>
+    <!-- LEFT SIDE MENU -->
+    <div class="ms-4">
+        <a href="{% url 'home' %}" class="text-white me-4">Home</a>
+    </div>
+    <!-- RIGHT SIDE MENU -->
+    <div class="ms-auto">
+        <a href="{% url 'add_otm' %}" class="text-white me-3">OTM qo'shish</a>
+        <a href="{% url 'add_guruh' %}" class="text-white me-3">Guruh qo'shish</a>
+        <a href="{% url 'add_student' %}" class="text-white">Student qo'shish</a>
+    </div>
+</nav>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- LEFT SIDEBAR: faqat shu OTM -->
+        <div class="col-4">
+            <div class="sidebar-title text-center">Tanlangan OTM</div>
+            <div class="otm-item">
+                {{ current_otm.title }}
+            </div>
+        </div>
+        <!-- RIGHT SIDE: Guruhlar -->
+        <div class="col-8">
+            <h3>Guruhlar ro'yxati</h3>
+            <ul class="list-group mt-3">
+                {% for g in guruhlar %}
+                    <li class="list-group-item">
+                        <a href="{% url 'guruh' g.id %}">
+                            {{ g.name }}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item">Guruh mavjud emas</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+<h5>Ma'lumotlar ustida amallar bajarish</h5>
+        <a href="{% url 'update_otm' current_otm.id %}" class="btn btn-warning btn-sm">OTM ma'lumotlarini o'zgartirish</a>
+        <a href="{% url 'delete_otm' current_otm.id %}"
+        onclick="return confirm('OTMni o‘chirishni tasdiqlaysizmi?')"
+        class="btn btn-danger btn-sm ms-2">
+        OTM ma'lumotlarini o'chirish
+        </a>
+</body>
+</html>

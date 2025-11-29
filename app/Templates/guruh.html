@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ current_guruh.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .sidebar-title {
+            background-color: #0d6efd;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .guruh-item {
+            background: #f0f8ff;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+    <a class="navbar-brand" href="{% url 'home' %}">Navbar</a>
+    <!-- LEFT SIDE MENU -->
+    <div class="ms-4">
+        <a href="{% url 'home' %}" class="text-white me-4">Home</a>
+    </div>
+    <!-- RIGHT SIDE MENU -->
+    <div class="ms-auto">
+        <a href="{% url 'add_otm' %}" class="text-white me-3">OTM qo'shish</a>
+        <a href="{% url 'add_guruh' %}" class="text-white me-3">Guruh qo'shish</a>
+        <a href="{% url 'add_student' %}" class="text-white">Student qo'shish</a>
+    </div>
+</nav>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- LEFT SIDE: faqat tanlangan guruh -->
+        <div class="col-4">
+            <div class="sidebar-title text-center">Tanlangan Guruh</div>
+            <div class="guruh-item">
+                {{ current_guruh.name }}
+            </div>
+        </div>
+        <!-- RIGHT SIDE: studentlar ro'yxati -->
+        <div class="col-8">
+            <h3> Studentlar ro'yxati</h3>
+            <ul class="list-group mt-3">
+                {% for s in studentlar %}
+                    <li class="list-group-item">
+                        <a href="{% url 'student' s.id %}">
+                            {{ s.name }} {{ s.surname }}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item">Hozircha student yo‘q</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+<h5>Ma'lumotlar ustida amallar bajarish</h5>
+<a href="{% url 'update_guruh' current_guruh.id %}" class="btn btn-warning btn-sm">Guruh ma'lumotlarini o'zgartirish</a>
+<a href="{% url 'delete_guruh' current_guruh.id %}"
+   onclick="return confirm('Guruhni o‘chirishni tasdiqlaysizmi?')"
+   class="btn btn-danger btn-sm ms-2">
+   Guruh ma'lumotlarini o'chirish
+</a>
+</body>
+</html>
